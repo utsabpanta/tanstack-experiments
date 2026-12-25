@@ -1,5 +1,4 @@
 import { useForm } from '@tanstack/react-form'
-import { zodValidator } from '@tanstack/zod-form-adapter'
 import { z } from 'zod'
 
 import { PRODUCT_CATEGORIES } from '../lib/types'
@@ -29,7 +28,7 @@ function getErrorMessages(errors: Array<unknown>): string {
  *
  * 1. useForm Hook - Creates and manages form state
  * 2. form.Field - Declarative field components with validation
- * 3. Zod Integration - Schema-based validation via @tanstack/zod-form-adapter
+ * 3. Zod Integration - Schema-based validation (Zod implements Standard Schema)
  * 4. Error Handling - Display validation errors per field
  * 5. Form Submission - Type-safe submit handling
  *
@@ -74,7 +73,7 @@ const productSchema = z.object({
     .min(0.01, 'Price must be at least $0.01')
     .max(99999.99, 'Price must be less than $100,000'),
   category: z.enum(PRODUCT_CATEGORIES, {
-    errorMap: () => ({ message: 'Please select a valid category' }),
+    error: 'Please select a valid category',
   }),
   stock: z
     .number()
@@ -101,7 +100,6 @@ export function ProductForm({
    *
    * Creates a form instance with:
    * - defaultValues: Initial field values
-   * - validatorAdapter: Connects Zod to TanStack Form
    * - onSubmit: Called when form is valid and submitted
    *
    * The form instance provides:
@@ -118,10 +116,8 @@ export function ProductForm({
       stock: initialData?.stock ?? 0,
       sku: initialData?.sku ?? '',
     },
-    validatorAdapter: zodValidator(),
     onSubmit: ({ value }) => {
-      // Cast to CreateProductInput since we've validated with Zod
-      onSubmit(value as CreateProductInput)
+      onSubmit(value)
     },
   })
 

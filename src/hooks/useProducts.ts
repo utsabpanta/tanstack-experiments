@@ -5,7 +5,7 @@ import {
   getProduct,
   getProducts,
   updateProduct,
-} from '../lib/products.server'
+} from '../lib/products.functions'
 import { queryKeys } from '../lib/queryClient'
 import type { CreateProductInput, UpdateProductInput } from '../lib/types'
 
